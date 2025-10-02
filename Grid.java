@@ -4,6 +4,76 @@ public class Grid{
     public Grid(int[][] grid){
         this.grid=grid;
     }
+    public void setGrid(int[][] arr){
+        grid=arr;
+        System.out.println("SET GRID");
+    }
+    public void executeMoves(int[] moves){
+        for(int i : moves){
+            if(i==-1){
+                break;
+            }
+            compress(i);
+            printGrid();
+            clear();
+            printGrid();
+        }
+ 
+    }
+    public boolean isZero(){
+        for(int[] row : grid){
+            for(int i : row){
+                if(i!=0){
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    public void clear(){
+        for(int i = 0;i<grid.length;i++){
+            for(int j = 0;j<grid.length;j++){
+                if(grid[i][j]>0){
+                    int connected = getConnected(grid[i][j],i,j,new boolean[grid.length][grid.length]);
+                    //System.out.println(connected + " at "+i+", "+j+" Value: "+grid[i][j]);
+                    if(connected==4){
+                        clearAt(grid[i][j], i, j);
+                    }
+                }
+            }
+        }
+    }
+    private void clearAt(int value, int i, int j){
+        if(!inBounds(i,j)){
+            return;
+        }
+        if(grid[i][j]!=value){
+            return;
+        }
+        grid[i][j]=0;
+        clearAt(value, i+1, j);
+        clearAt(value, i-1, j);
+        clearAt(value, i, j+1);
+        clearAt(value, i, j-1);
+    }
+    private int getConnected(int value, int i, int j, boolean[][] checked){
+        if(!inBounds(i,j)){
+            return 0;
+        }
+        if(grid[i][j]!=value){
+            return 0;
+        }
+        if(checked[i][j]){
+            return 0;
+        }
+
+        checked[i][j]=true;
+        return 1+getConnected(value, i+1, j,checked)+getConnected(value, i-1, j,checked)+getConnected(value, i, j+1,checked)+getConnected(value, i, j-1,checked);
+
+    }
+    private boolean inBounds(int i, int j){
+        return !(i<0 || j<0 || i>=grid.length || j>=grid.length);
+    }
     public void compress(int direction){
         switch(direction){
             case 0:
@@ -12,9 +82,22 @@ public class Grid{
             case 1:
                 compressRight();
                 break;
+            case 2:
+                compressDown();
+                break;
             case 3:
                 compressLeft();
                 break;
+        }
+    }
+    private void compressDown(){
+        for(int k = 0;k<grid.length;k++){
+            for(int i = grid.length-2;i>=0;i--){
+                if(grid[i][k]!=-1 && grid[i+1][k]==0){
+                    grid[i+1][k]=grid[i][k];
+                    grid[i][k]=0;
+                }
+            }
         }
     }
     private void compressUp(){

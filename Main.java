@@ -1,24 +1,72 @@
 
 public class Main{
+    private static int[] moves;
+    private static int[][] arr;
     public static void main(String[] args){
         System.out.println("Color Tiles Solver");
         
-        int[][] arr = new int[][]{
-            {-1,-1,1},
-            {0,1,1},
-            {0,0,2}
+        arr = new int[][]{
+            {1,2,1},
+            {1,2,1},
+            {2,0,2}
         };
+        int[][] oldGrid = arr;
         Grid grid = new Grid(arr);
-        grid.printGrid();
-        grid.compress(3);
-        grid.printGrid();
-        grid.compress(3);
-        grid.printGrid();
-        grid.compress(1);
-        grid.printGrid();
-        grid.compress(1);
-        grid.printGrid();
+        int numMoves = 4;
+        moves = new int[numMoves];
+        for(int i = 0;i<moves.length;i++){
+            moves[i]=-1;
+        }
 
 
+        while(!isDone()){
+            moves[0]++;
+            carryOver();
+            // for(int j : moves){
+            //     System.out.print(j+", ");
+            // }
+            // System.out.println();
+            grid.setGrid(oldGrid);
+            grid.executeMoves(moves);
+            if(grid.isZero()){
+                for(int j : moves){
+                    System.out.print(j+", ");
+                    
+                }
+                break;
+
+            }
+            
+        }
+        printArr(arr);
+        
+
+
+
+    }
+    public static void printArr(int[][] arr){
+        for(int[] row : arr){
+            for(int i : row){
+                System.out.print(i);
+            }   
+            System.out.println();
+        }
+        System.out.println("\u001B[37m");
+    }
+    public static boolean isDone(){
+        for(int i : moves){
+            if(i!=4){
+                return false;
+            }
+        }
+        return true;
+    }
+    public static void carryOver(){
+        int i = 0;
+        while(moves[i]==5){
+            moves[i]=0;
+            i++;
+            moves[i]++;
+        }
     }
 }
