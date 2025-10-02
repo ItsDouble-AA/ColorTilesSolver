@@ -1,12 +1,17 @@
 public class Grid{
     private int[][] grid;
     private String[] colors = new String[]{"\u001B[32m","\u001B[30m","\u001B[31m","\u001B[33m","\u001B[34m","\u001B[35m","\u001B[36m"};
-    public Grid(int[][] grid){
-        this.grid=grid;
+    public Grid(int[][] arr){
+        grid= new int[arr.length][arr.length];
+        setGrid(arr);
     }
     public void setGrid(int[][] arr){
-        grid=arr;
-        System.out.println("SET GRID");
+        for(int i = 0;i<arr.length;i++){
+            for(int j = 0;j<arr.length;j++){
+                grid[i][j]=arr[i][j];
+            }
+        }
+        //System.out.println("SET GRID");
     }
     public void executeMoves(int[] moves){
         for(int i : moves){
@@ -14,16 +19,16 @@ public class Grid{
                 break;
             }
             compress(i);
-            printGrid();
+            //printGrid();
             clear();
-            printGrid();
+            //printGrid();
         }
  
     }
     public boolean isZero(){
         for(int[] row : grid){
             for(int i : row){
-                if(i!=0){
+                if(!(i==-1||i==0)){
                     return false;
                 }
             }
